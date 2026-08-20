@@ -246,6 +246,7 @@ Views.reports = {
                 <b>참고 시장 사례:</b> ${esc(c.compareProducts || "-")}
               </div>
               <div>
+                <b>생산 구조:</b> ${esc(c.productionTier || "미입력")}<br>
                 <b>진열·포장:</b> ${esc([c.shelfStability, c.packaging].filter(Boolean).join(" · ") || "-")}<br>
                 <b>제조 난도(공정):</b> ${esc(c.process || "-")}<br>
                 <b>OEM 난도:</b> ${esc(c.oemDifficulty || "-")} · <b>시즌 확장:</b> ${esc(c.seasonPlan || "-")}<br>
@@ -282,6 +283,7 @@ Views.reports = {
               }).filter(Boolean).join(" · ") || "세부 근거 미입력 — 후보 수정에서 항목별 근거를 기록하세요."}<br>
               <b>시장 근거(참고 사례):</b> ${esc(c.compareProducts || "미입력")}<br>
               <b>경쟁 제품과 차이:</b> ${esc(c.differencePoint || "미입력")}<br>
+              <b>생산 구조:</b> ${esc(c.productionTier || "미입력")}<br>
               <b>시제품 제작 방향:</b> ${esc(c.process || "미입력")}${c.equipment ? ` · 장비: ${esc(c.equipment)}` : ""}<br>
               <b>검증해야 할 항목:</b> ${esc(c.expectedIssues || "미입력")}${c.shelfStability ? ` · 실온 진열: ${esc(c.shelfStability)}` : ""}
             </div>

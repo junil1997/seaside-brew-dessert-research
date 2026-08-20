@@ -39,6 +39,13 @@ const TAXONOMY_DEFAULTS = {
   butterSaltMethods: [
     "구움 필링", "버터솔트 스프레드", "버터솔트 가나슈", "글레이즈", "부분 코팅",
     "굽기 전 삽입 필링", "저수분 안정 필링", "기타"
+  ],
+  /* 생산 구조 = 매뉴얼화 가능성의 뼈대.
+     어느 층에 있느냐가 다점포 품질 편차와 확장 경로(선물세트·온라인)를 결정한다. */
+  productionTiers: [
+    "1층 · 매장 완전 제조",
+    "2층 · 중앙 반제품 + 매장 최종공정",
+    "3층 · 완제품 공급"
   ]
 };
 
@@ -53,17 +60,27 @@ const KNOCKOUT_CONDITIONS = [
   "특정 고가 장비가 필수임",
   "기존 유명 제품과 외관 또는 구조가 지나치게 유사함",
   "시즌별 맛 확장이 어려움",
-  "원가 또는 생산 공정이 비현실적임"
+  "원가 또는 생산 공정이 비현실적임",
+  // 매뉴얼화·확장 관점 (2026-08 추가)
+  "매장 제조 의존이 커서 점포가 늘면 품질 편차가 생김",
+  "냉장 의존으로 선물세트·온라인 판매로 확장할 수 없음",
+  "제품명이 실제 구조를 설명하지 못함",
+  "정대표 배제 목록에 해당하는 방향임"
 ];
 
-/* 평가 배점 */
-const SCORE_WEIGHTS = [
-  { key: "pop",    label: "대중성",       max: 30 },
-  { key: "visual", label: "비주얼",       max: 25 },
-  { key: "diff",   label: "차별성",       max: 20 },
-  { key: "ops",    label: "운영성",       max: 15 },
-  { key: "brand",  label: "브랜드 적합성", max: 10 }
+/* 평가 배점 — 합계 100점.
+   매뉴얼화(중앙 생산 가능성)는 다점포·선물세트·온라인 확장을 좌우하므로 독립 축으로 둔다.
+   [분류값 관리]에서 배점을 조정할 수 있다. */
+const SCORE_WEIGHTS_DEFAULT = [
+  { key: "pop",    label: "대중성",        max: 25 },
+  { key: "visual", label: "비주얼",        max: 20 },
+  { key: "diff",   label: "차별성",        max: 15 },
+  { key: "ops",    label: "운영성",        max: 15 },
+  { key: "manual", label: "매뉴얼화",      max: 15 },
+  { key: "brand",  label: "브랜드 적합성",  max: 10 }
 ];
+/* 실행 중 사용하는 배점. DB에 저장된 값이 있으면 앱 시작 시 교체된다. */
+let SCORE_WEIGHTS = SCORE_WEIGHTS_DEFAULT.map(w => ({ ...w }));
 
 /* 반복 추천 금지 방향 (후보 등록 시 경고용 키워드) */
 const BANNED_DIRECTIONS = [

@@ -12,7 +12,7 @@ Views.candidates = {
       <div class="view-header">
         <div>
           <div class="view-title">시사이드브루 제품 후보</div>
-          <div class="view-desc">100점 평가(대중성 30 · 비주얼 25 · 차별성 20 · 운영성 15 · 브랜드 적합성 10) + 강제 탈락 조건</div>
+          <div class="view-desc">100점 평가(${SCORE_WEIGHTS.map(w => `${w.label} ${w.max}`).join(" · ")}) + 강제 탈락 조건</div>
         </div>
         <div class="view-actions">
           <button class="btn brown" onclick="Views.candidates.openForm()">+ 후보 등록</button>
@@ -30,9 +30,13 @@ Views.candidates = {
         </div>
       </div>
 
-      ${!candidates.length ? '<div class="empty-state">등록된 후보가 없습니다. [+ 후보 등록]으로 시작하세요.</div>' : `
+      ${!candidates.length ? `<div class="empty-state">
+        등록된 후보가 없습니다.<br><br>
+        <button class="btn brown" onclick="Views.data.loadCandidates()">📥 평가 완료된 후보 불러오기</button>
+        <button class="btn secondary" onclick="Views.candidates.openForm()">직접 등록</button>
+      </div>` : `
       <div class="table-wrap"><table class="data">
-        <tr><th>순위</th><th>후보명</th><th>콘셉트</th><th>구조</th><th>버터솔트 적용</th><th>개발 상태</th>
+        <tr><th>순위</th><th>후보명</th><th>콘셉트</th><th>구조</th><th>생산 구조</th><th>개발 상태</th>
             <th>총점<br>/100</th><th>강제 탈락</th><th>최종 3후보</th><th></th></tr>
         ${ranked.map((c, i) => {
           const ko = candidateKnockedOut(c);
@@ -41,7 +45,7 @@ Views.candidates = {
           <td><b><span class="link" onclick="Views.candidates.openDetail('${c.id}')">${esc(c.name)}</span></b>${sampleBadge(c)}</td>
           <td style="max-width:260px">${esc(c.concept || "-")}</td>
           <td class="small-note">${esc([c.base, c.shape, c.structure].filter(Boolean).join(" × ") || "-")}</td>
-          <td>${esc(c.butterSaltMethod || "-")}</td>
+          <td class="small-note">${esc(c.productionTier || "-")}</td>
           <td><span class="badge ${c.status === "최종 후보" ? "ok" : c.status === "탈락" ? "danger" : "gray"}">${esc(c.status || "아이디어")}</span></td>
           <td class="num"><b>${candidateTotal(c)}</b></td>
           <td>${ko ? `<span class="knockout-flag">탈락 ${c.knockouts.length}건</span>` : "-"}</td>
@@ -86,6 +90,7 @@ Views.candidates = {
 
       <fieldset class="group"><legend>운영·생산</legend>
       <div class="form-grid">
+        ${fSelect("cd-tier", "생산 구조 (매뉴얼화 층)", t.productionTiers, c.productionTier || "", { hint: "매장에서 굽거나 조립할수록 다점포 편차가 커짐" })}
         ${fText("cd-shelf", "실온 진열 가능성", c.shelfStability || "", { hint: "검증 전이면 '추정' 명시" })}
         ${fArea("cd-process", "예상 제조 공정", c.process || "", { full: false })}
         ${fText("cd-equip", "필요한 장비", c.equipment || "")}
@@ -155,6 +160,7 @@ Views.candidates = {
       differencePoint: gv("cd-diffpoint"), structuralHook: gv("cd-hook"),
       butterSaltMethod: gv("cd-bs"), waveExpression: gv("cd-wave"),
       expectedFlavor: gv("cd-flavor"), expectedTexture: gv("cd-texture"), expectedCrossSection: gv("cd-cross"),
+      productionTier: gv("cd-tier"),
       shelfStability: gv("cd-shelf"), process: gv("cd-process"), equipment: gv("cd-equip"),
       packaging: gv("cd-pack"), takeoutFit: gv("cd-takeout"), oemDifficulty: gv("cd-oem"),
       seasonPlan: gv("cd-season"), compareProducts: gv("cd-comparewith"),
@@ -214,6 +220,7 @@ Views.candidates = {
           ${row("예상 단면", c.expectedCrossSection)}
         </table>
         <table class="data" style="font-size:12px">
+          ${row("생산 구조", c.productionTier)}
           ${row("실온 진열 가능성", c.shelfStability)}
           ${row("예상 제조 공정", c.process)}
           ${row("필요 장비", c.equipment)}

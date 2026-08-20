@@ -1,0 +1,354 @@
+[
+ {
+  "name": "WAVE POCKET (현재 시안)",
+  "status": "탈락",
+  "concept": "파도처럼 겹친 페이스트리 위에 버터솔트 크림을 물결 모양으로 짜 올린 시그니처 디저트.",
+  "archetype": "데니시·크루아상 페이스트리",
+  "base": "크루아상",
+  "shape": "비정형",
+  "structure": "접기 + 표면 크림 파이핑",
+  "productionTier": "1층 · 매장 완전 제조",
+  "differencePoint": "크림을 물결 모양으로 짜서 파도를 표현",
+  "structuralHook": "표면 크림 웨이브 (외관에 한정)",
+  "butterSaltMethod": "기타",
+  "waveExpression": "크림을 물결 모양으로 파이핑 — 제품 표면에 직접 표현",
+  "expectedFlavor": "버터솔트 크림",
+  "expectedTexture": "겉바속촉 + 크리미",
+  "expectedCrossSection": "페이스트리 층 위에 크림층",
+  "shelfStability": "냉장 필수 (생크림 파이핑 구조)",
+  "process": "페이스트리 굽기 → 매장에서 크림 파이핑 → 냉장 진열",
+  "equipment": "냉장 쇼케이스, 파이핑 도구",
+  "packaging": "케이스 포장 필요 (크림 눌림 위험)",
+  "takeoutFit": "하",
+  "oemDifficulty": "상",
+  "seasonPlan": "크림 맛 교체 (버터솔트·말차·딸기 3종 시안)",
+  "compareProducts": "P-0002 파도파이(파도당 해운대)",
+  "imitationRisk": "데니시·크루아상에 크림 짜기 구조는 전국에 다수. 해운대 파도당이 이미 파도 컨셉 사용",
+  "expectedIssues": "크림 조형이 진열 중 무너짐. 여름 광안리 고온다습 환경에서 위험. 직원마다 파이핑 모양이 달라짐",
+  "improvements": "크림을 표면이 아니라 내부로 이동 → WAVE POCKET (개선안) 참조",
+  "scores": {
+   "pop": {
+    "score": 20,
+    "note": "크루아상+크림은 누구나 아는 조합이라 진입장벽은 낮음"
+   },
+   "visual": {
+    "score": 18,
+    "note": "이미지상 임팩트는 크나 실제 생크림으로는 재현 불가한 조형"
+   },
+   "diff": {
+    "score": 4,
+    "note": "페이스트리에 크림 짜기 구조는 전국 다수. 구조적 신규성 없음"
+   },
+   "ops": {
+    "score": 3,
+    "note": "냉장 필수, 테이크아웃 시 눌림, 매장 파이핑 필요"
+   },
+   "manual": {
+    "score": 2,
+    "note": "1층 구조. 매장 파이핑 의존으로 점포 확장 시 편차 불가피"
+   },
+   "brand": {
+    "score": 7,
+    "note": "네이비·아이보리 톤과 등대 그래픽은 부합하나 파도를 크림으로 직역"
+   }
+  },
+  "knockouts": [
+   "냉장 진열이 필수인데 매장 운영 조건과 맞지 않음",
+   "포장과 이동이 어려움",
+   "매장 제조 의존이 커서 점포가 늘면 품질 편차가 생김",
+   "냉장 의존으로 선물세트·온라인 판매로 확장할 수 없음",
+   "제품명이 실제 구조를 설명하지 못함",
+   "정대표 배제 목록에 해당하는 방향임"
+  ],
+  "knockoutNote": "정대표 배제 목록의 '데니시에 크림만 짜는 제품', '생크림이 많아 냉장 쇼케이스가 필수인 제품', 'AI 이미지처럼 비현실적인 크림 조형'에 해당. 또한 POCKET이라는 이름과 달리 크림이 제품 외부에 있어 이름이 구조를 설명하지 못함."
+ },
+ {
+  "name": "WAVE POCKET (개선안 · 크림 인)",
+  "status": "시장 검증",
+  "concept": "겹겹이 구운 페이스트리 속에 저수분 버터솔트 필링을 채워, 자르면 단면에 파도 결이 드러나는 실온 시그니처.",
+  "archetype": "데니시·페이스트리",
+  "base": "크루아상",
+  "shape": "직사각형",
+  "structure": "접기 + 굽기 전 필링 삽입",
+  "productionTier": "2층 · 중앙 반제품 + 매장 최종공정",
+  "differencePoint": "크림을 표면이 아니라 내부에 넣어 실온 진열과 테이크아웃을 확보. 파도는 크림이 아니라 페이스트리 층과 단면 결로 표현",
+  "structuralHook": "자를 때 단면에 나타나는 층의 파도 결",
+  "butterSaltMethod": "굽기 전 삽입 필링",
+  "waveExpression": "표면의 S자 결과 단면 층 흐름. 파란색·크림 조형 사용 안 함",
+  "expectedFlavor": "버터솔트",
+  "expectedTexture": "겉바속촉",
+  "expectedCrossSection": "골든브라운 층 사이에 아이보리 필링 곡선",
+  "shelfStability": "실온 가능 (추정 — 수분활성도 실측 필요)",
+  "process": "중앙: 반죽·라미네이션·필링 삽입·성형·급속동결 → 매장: 굽기만",
+  "equipment": "일반 오븐 (냉동생지 대응)",
+  "packaging": "개별 비닐 또는 개별 상자",
+  "takeoutFit": "상",
+  "oemDifficulty": "중",
+  "seasonPlan": "필링만 교체 (버터솔트 기본 · 말차 · 감귤 · 흑임자)",
+  "compareProducts": "P-0007 팥밤빵(더베이베이커리), P-0011 현무암쌀빵(애월빵공장)",
+  "imitationRisk": "구움 필링 페이스트리는 존재하나 버터솔트 필링 + 파도 단면 조합은 수집 데이터 내 미확인",
+  "expectedIssues": "필링 수분이 높으면 굽는 중 새어나옴. 층과 필링의 접착 안정성 검증 필요",
+  "improvements": "필링 수분활성도 0.85 이하 목표. 냉동생지 상태로 OEM 공급받아 매장 굽기 통일",
+  "scores": {
+   "pop": {
+    "score": 21,
+    "note": "페이스트리는 전 연령이 아는 익숙한 베이스. 처음 봐도 맛 예상 가능"
+   },
+   "visual": {
+    "score": 16,
+    "note": "겉모습은 절제되나 단면 컷이 강함. SNS는 단면 사진으로 승부"
+   },
+   "diff": {
+    "score": 12,
+    "note": "버터솔트 저수분 필링 + 단면 파도 결 조합은 수집 데이터 내 미확인"
+   },
+   "ops": {
+    "score": 12,
+    "note": "실온 진열·테이크아웃 가능. 굽는 공정이 매장에 남는 것이 유일한 부담"
+   },
+   "manual": {
+    "score": 11,
+    "note": "2층 구조. 냉동생지로 공급받으면 매장은 굽기 한 단계. BAKE 치즈타르트와 같은 방식"
+   },
+   "brand": {
+    "score": 9,
+    "note": "골든브라운·아이보리 유지, 파도를 추상적 결로 표현. 네이비는 띠지로 분리"
+   }
+  },
+  "knockouts": [],
+  "knockoutNote": ""
+ },
+ {
+  "name": "버터솔트 쿠키샌드",
+  "status": "시장 검증",
+  "concept": "버터 쿠키 두 장 사이에 저수분 버터솔트 필링을 샌드한, 실온 선물세트까지 열리는 시그니처.",
+  "archetype": "쿠키 샌드",
+  "base": "쿠키",
+  "shape": "샌드",
+  "structure": "샌드 조립",
+  "productionTier": "3층 · 완제품 공급",
+  "differencePoint": "굽는 공정과 조립 공정이 완전히 분리되어 중앙 생산 100% 가능",
+  "structuralHook": "쿠키 표면의 파도 음각과 균일한 필링 단면",
+  "butterSaltMethod": "저수분 안정 필링",
+  "waveExpression": "쿠키 표면에 S자 곡선 음각. 색은 골든브라운 고정",
+  "expectedFlavor": "버터솔트",
+  "expectedTexture": "바삭 + 크리미",
+  "expectedCrossSection": "골든브라운 쿠키 사이 아이보리 필링 직선층",
+  "shelfStability": "실온 가능 (추정 — 포장 설계에 따라 좌우)",
+  "process": "중앙: 쿠키 굽기 → 필링 제조 → 조립 → 포장 (전 공정 OEM) / 매장: 진열만",
+  "equipment": "매장 설비 불필요",
+  "packaging": "개별 포장 + 선물 상자 (탈산소제 검토)",
+  "takeoutFit": "상",
+  "oemDifficulty": "중",
+  "seasonPlan": "필링 맛만 교체. 여러 맛을 함께 진열해도 하나의 제품군으로 보임",
+  "compareProducts": "P-0094 출봉샌드(성산과자점), P-0010 애월샌드(애월빵공장)",
+  "imitationRisk": "제주 출봉샌드·홋카이도 마루세이 버터샌드와 포맷 계보가 같음. 형태·음각·맛으로 차별화 필요",
+  "expectedIssues": "매장에서 굽는 장면이 없어 '갓 구운' 소구가 약함. 쿠키 파손 위험",
+  "improvements": "매장 굽기 소구는 WAVE POCKET 개선안이 담당하고, 이 제품은 선물·온라인 채널을 담당하는 투트랙",
+  "scores": {
+   "pop": {
+    "score": 20,
+    "note": "쿠키샌드는 전 연령이 아는 포맷. 선물 수요까지 흡수"
+   },
+   "visual": {
+    "score": 14,
+    "note": "단정하지만 임팩트는 약함. 패키지 디자인 의존도가 높음"
+   },
+   "diff": {
+    "score": 11,
+    "note": "부산 해변상권 확인 1건뿐. 다만 해외에 계보가 뚜렷해 완전 신규는 아님"
+   },
+   "ops": {
+    "score": 14,
+    "note": "실온·테이크아웃·선물 모두 가능. 조사 구조 중 운영성 최상위"
+   },
+   "manual": {
+    "score": 15,
+    "note": "3층 구조. 매장 설비·기술자 불필요로 편차 0. 온라인·백화점 팝업 즉시 가능"
+   },
+   "brand": {
+    "score": 8,
+    "note": "브랜드 색과 부합하나 광안리 현장감은 상대적으로 약함"
+   }
+  },
+  "knockouts": [],
+  "knockoutNote": ""
+ },
+ {
+  "name": "갈매기 소금빵",
+  "status": "보류",
+  "concept": "갈매기 이름을 붙인 소금빵. 현재 메뉴판 3,900원.",
+  "archetype": "소금빵",
+  "base": "번",
+  "shape": "말이(롤)",
+  "structure": "말기 + 굽기 전 버터",
+  "productionTier": "1층 · 매장 완전 제조",
+  "differencePoint": "이름 외 구조적 차이 없음",
+  "structuralHook": "없음",
+  "butterSaltMethod": "굽기 전 삽입 필링",
+  "waveExpression": "해당 없음",
+  "expectedFlavor": "버터 + 솔트",
+  "expectedTexture": "겉바속촉",
+  "expectedCrossSection": "일반 소금빵과 동일",
+  "shelfStability": "실온 가능",
+  "process": "매장 반죽·성형·굽기",
+  "equipment": "오븐, 제빵 인력",
+  "packaging": "개별 비닐",
+  "takeoutFit": "상",
+  "oemDifficulty": "하",
+  "seasonPlan": "확장 여지 낮음",
+  "compareProducts": "P-0099 기본 소금빵(포항제빵소 2,800원), P-0005 소금빵(부산당 990원)",
+  "imitationRisk": "전국 최다 구조. 차별화 불가 영역",
+  "expectedIssues": "수집 데이터상 소금빵 실거래가 990~3,000원. 3,900원은 상단 가격이며 이를 정당화할 구조적 이유가 없음",
+  "improvements": "시그니처가 아닌 기본 라인업으로 격하하고 가격 재검토. 또는 지역 재료를 굽기 전 필링으로 넣어 구조를 바꿀 것",
+  "scores": {
+   "pop": {
+    "score": 23,
+    "note": "소금빵은 전국 최다 판매 구조로 대중성은 최상"
+   },
+   "visual": {
+    "score": 6,
+    "note": "수집 데이터 평균 비주얼 2.7점. 사진으로 구분되지 않음"
+   },
+   "diff": {
+    "score": 2,
+    "note": "수집 데이터 평균 차별성 1.8점으로 전 구조 최저"
+   },
+   "ops": {
+    "score": 14,
+    "note": "실온·테이크아웃 모두 양호. 만들기 쉬움"
+   },
+   "manual": {
+    "score": 5,
+    "note": "냉동생지 대응은 가능하나 굽기 품질이 매장 역량에 좌우됨"
+   },
+   "brand": {
+    "score": 5,
+    "note": "이름만 갈매기이고 브랜드 고유 구조가 없음"
+   }
+  },
+  "knockouts": [
+   "기존 유명 제품과 외관 또는 구조가 지나치게 유사함",
+   "정대표 배제 목록에 해당하는 방향임"
+  ],
+  "knockoutNote": "정대표 배제 목록의 '단순 소금빵 변형'에 해당. 시그니처가 아닌 보조 라인업으로만 유지 검토."
+ },
+ {
+  "name": "광안 브레이크 (초콜릿 광안대교)",
+  "status": "보류",
+  "concept": "광안대교를 초콜릿 구조물로 재현하고 아이스크림을 곁들인 플레이팅 디저트. 현재 7,900원.",
+  "archetype": "플레이팅 디저트",
+  "base": "케이크",
+  "shape": "비정형",
+  "structure": "조립",
+  "productionTier": "1층 · 매장 완전 제조",
+  "differencePoint": "지역 랜드마크를 초콜릿 구조물로 직접 재현",
+  "structuralHook": "다리 구조물을 부숴 먹는 방식",
+  "butterSaltMethod": "기타",
+  "waveExpression": "해당 없음",
+  "expectedFlavor": "초콜릿",
+  "expectedTexture": "크런치 + 크리미",
+  "expectedCrossSection": "해당 없음",
+  "shelfStability": "주문 후 제조 (진열 불가)",
+  "process": "매장에서 초콜릿 구조물 조립 + 아이스크림 세팅",
+  "equipment": "냉동고, 초콜릿 템퍼링 설비",
+  "packaging": "포장 불가 (매장 취식 전용)",
+  "takeoutFit": "하",
+  "oemDifficulty": "상",
+  "seasonPlan": "확장 어려움",
+  "compareProducts": "P-0002 파도파이(파도당 해운대)",
+  "imitationRisk": "랜드마크 직역 방식은 해운대 파도당과 같은 접근",
+  "expectedIssues": "주문당 조립 시간이 길고, 여름 광안리 고온에서 초콜릿 구조물 유지 불가. 테이크아웃·선물 불가",
+  "improvements": "시그니처가 아닌 계절 한정 이벤트 메뉴로 운영. 매장 체험용으로만",
+  "scores": {
+   "pop": {
+    "score": 12,
+    "note": "플레이팅 디저트는 객단가는 높으나 반복 구매가 낮음"
+   },
+   "visual": {
+    "score": 19,
+    "note": "SNS 임팩트는 조사 후보 중 최상"
+   },
+   "diff": {
+    "score": 11,
+    "note": "광안대교 직역은 눈에 띄나 랜드마크 직역 자체는 흔한 접근"
+   },
+   "ops": {
+    "score": 2,
+    "note": "주문당 제조시간 김, 여름철 유지 불가, 포장 불가"
+   },
+   "manual": {
+    "score": 1,
+    "note": "1층 구조 중에서도 조립 난도가 가장 높아 표준화 불가"
+   },
+   "brand": {
+    "score": 8,
+    "note": "광안리 장소성은 강하게 전달됨"
+   }
+  },
+  "knockouts": [
+   "주문당 제조시간이 지나치게 김",
+   "파손과 부스러짐이 심함",
+   "포장과 이동이 어려움",
+   "OEM 표준화가 어려움",
+   "매장 제조 의존이 커서 점포가 늘면 품질 편차가 생김"
+  ],
+  "knockoutNote": "시그니처로는 부적합하나 매장 방문 동기를 만드는 계절 한정 이벤트 메뉴로는 가치가 있음."
+ },
+ {
+  "name": "광안 구움 필링 번",
+  "status": "아이디어",
+  "concept": "부드러운 번 속에 굽기 전 저수분 버터솔트 필링을 넣어, 실온에 두고 한 손으로 먹는 광안리 기본 빵.",
+  "archetype": "번 · 앙금빵",
+  "base": "번",
+  "shape": "원형",
+  "structure": "구움 필링 (굽기 전 삽입)",
+  "productionTier": "2층 · 중앙 반제품 + 매장 최종공정",
+  "differencePoint": "크림빵과 달리 굽기 전에 필링을 넣어 냉장 없이 진열",
+  "structuralHook": "갈라진 표면 사이로 보이는 필링",
+  "butterSaltMethod": "굽기 전 삽입 필링",
+  "waveExpression": "표면 칼집을 S자 곡선으로",
+  "expectedFlavor": "버터솔트",
+  "expectedTexture": "촉촉",
+  "expectedCrossSection": "아이보리 필링이 중앙에 고인 단면",
+  "shelfStability": "실온 가능 (추정)",
+  "process": "중앙: 반죽·필링 삽입·성형·급속동결 → 매장: 굽기",
+  "equipment": "일반 오븐",
+  "packaging": "개별 비닐 포장",
+  "takeoutFit": "상",
+  "oemDifficulty": "중",
+  "seasonPlan": "필링 교체 (버터솔트·고구마·밤·감귤)",
+  "compareProducts": "P-0098 콩나물빵(온심당), P-0007 팥밤빵(더베이베이커리), 구황작물빵(정남미명과)",
+  "imitationRisk": "구움 필링 번은 지역마다 존재. 버터솔트 필링 조합은 수집 데이터 내 미확인",
+  "expectedIssues": "비주얼 임팩트가 약해 단독 시그니처로는 부족",
+  "improvements": "시그니처가 아니라 매일 사 먹는 기본 라인으로 배치. 소금빵 자리를 대체",
+  "scores": {
+   "pop": {
+    "score": 22,
+    "note": "앙금빵 계열은 전 연령에 익숙. 반복 구매 가능"
+   },
+   "visual": {
+    "score": 10,
+    "note": "외관 임팩트 약함. 단면 위주"
+   },
+   "diff": {
+    "score": 9,
+    "note": "구조 자체는 흔하나 부산 확인 0건이며 버터솔트 조합은 미확인"
+   },
+   "ops": {
+    "score": 13,
+    "note": "실온·테이크아웃 양호"
+   },
+   "manual": {
+    "score": 11,
+    "note": "2층 구조. 냉동생지 공급 가능"
+   },
+   "brand": {
+    "score": 7,
+    "note": "브랜드 색 부합하나 광안리 상징성은 약함"
+   }
+  },
+  "knockouts": [],
+  "knockoutNote": ""
+ }
+]

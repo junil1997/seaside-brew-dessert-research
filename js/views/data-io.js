@@ -29,6 +29,7 @@ Views.data = {
             데이터는 브라우저마다 따로 저장되므로, 다른 PC·다른 브라우저에서 처음 열었다면 이 버튼을 누르세요.
             이미 있는 제품은 중복 등록되니 빈 상태에서 실행하는 것을 권장합니다.</p>
           <button class="btn brown" onclick="Views.data.loadCollected()">📥 전국 조사 데이터 불러오기</button>
+          <button class="btn brown" onclick="Views.data.loadCandidates()">📥 시사이드브루 후보 불러오기</button>
           <button class="btn secondary" onclick="Views.data.saveSnapshot()">💾 현재 데이터를 프로젝트 폴더에 저장</button>
           <div class="small-note mt8">저장하면 <code>조사데이터_스냅샷.json</code>으로 보관되어, 다른 PC·브라우저에서 [불러오기]로 이미지까지 그대로 복원됩니다.</div>
         </div>
@@ -375,6 +376,35 @@ Views.data = {
     toast(`수집 데이터 불러오기 완료 — 제품 ${res.added}건 추가, 중복 ${res.skipped}건 건너뜀`);
     refreshDataStatus();
     goto("dashboard");
+  },
+
+  /* 평가가 끝난 시사이드브루 후보를 불러온다 (후보데이터.json) */
+  async loadCandidates() {
+    let list;
+    try {
+      const resp = await fetch("후보데이터.json?t=" + Date.now());
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      list = await resp.json();
+    } catch (e) {
+      toast("후보 데이터 파일을 읽을 수 없습니다. (" + e.message + ")", true);
+      return;
+    }
+    const existing = await DB.getAll("candidates");
+    const seen = new Set(existing.map(c => c.name.replace(/\s/g, "")));
+    let added = 0, skipped = 0;
+    for (const c of list) {
+      if (seen.has(c.name.replace(/\s/g, ""))) { skipped++; continue; }
+      await DB.put("candidates", {
+        ...c,
+        id: await DB.nextId("candidate"),
+        isSample: false,
+        createdAt: nowIso(), updatedAt: nowIso()
+      });
+      added++;
+    }
+    toast(`후보 ${added}건 등록, 중복 ${skipped}건 건너뜀`);
+    refreshDataStatus();
+    goto("candidates");
   },
 
   /* 브라우저 데이터를 프로젝트 폴더에 파일로 저장 (백업 + 다른 브라우저 이전용) */
