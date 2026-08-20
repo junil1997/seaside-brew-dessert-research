@@ -9,15 +9,21 @@ Views.collector = {
   _lastKind: "blog",
   _apiBase: null,
 
+  /* 정적 호스팅(GitHub Pages)에서 기본으로 쓰는 수집 프록시.
+     화면에서 다른 주소를 저장하면 그 값이 우선한다. */
+  DEFAULT_WORKER: "https://seaside-brew-collect.seasidebrew.workers.dev",
+
   /* 수집 요청을 보낼 주소.
      - 로컬(start.bat)에서 열었으면 같은 서버의 api/naver
-     - GitHub Pages 등 정적 호스팅이면 저장해 둔 Cloudflare Worker 주소 */
+     - 그 외에는 저장된 Worker 주소, 없으면 기본 Worker */
   async apiBase() {
     if (this._apiBase !== null) return this._apiBase;
     const rec = await DB.get("meta", "apiBase");
     const saved = rec && rec.value ? String(rec.value).replace(/\/+$/, "") : "";
     const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-    this._apiBase = saved ? saved + "/naver" : (isLocal ? "api/naver" : "");
+    this._apiBase = saved ? saved + "/naver"
+      : isLocal ? "api/naver"
+      : this.DEFAULT_WORKER + "/naver";
     return this._apiBase;
   },
   async setApiBase(url) {
@@ -42,7 +48,8 @@ Views.collector = {
 
   async render(el) {
     const rec = await DB.get("meta", "apiBase");
-    const currentBase = rec && rec.value ? rec.value : "";
+    const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+    const currentBase = rec && rec.value ? rec.value : (isLocal ? "" : this.DEFAULT_WORKER);
     let status = null;
     try { status = await fetch(await this.api("status")).then(r => r.ok ? r.json() : null); } catch (e) { /* 서버 미연결 */ }
 
@@ -56,7 +63,9 @@ Views.collector = {
 
       <div class="card small-note">
         수집 원칙: 공개 API만 사용 · 원문 링크와 수집일 보존 · 판매 여부는 임의로 확정하지 않고 <b>미확인</b>으로 등록 ·
-        개인정보 수집 없음 · API 키는 내 PC의 <code>naver_api_config.json</code>에만 저장됩니다.
+        개인정보 수집 없음 · API 키는 ${status && status.mode === "worker"
+          ? "Cloudflare Worker 시크릿에만 저장되며 브라우저로 내려오지 않습니다"
+          : "내 PC의 <code>naver_api_config.json</code>에만 저장됩니다"}.
       </div>
 
       ${status && status.publicMode ? `
