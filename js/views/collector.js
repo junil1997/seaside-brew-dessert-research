@@ -7,6 +7,30 @@ Views.collector = {
   _results: [],
   _lastQuery: "",
   _lastKind: "blog",
+  _apiBase: null,
+
+  /* 수집 요청을 보낼 주소.
+     - 로컬(start.bat)에서 열었으면 같은 서버의 api/naver
+     - GitHub Pages 등 정적 호스팅이면 저장해 둔 Cloudflare Worker 주소 */
+  async apiBase() {
+    if (this._apiBase !== null) return this._apiBase;
+    const rec = await DB.get("meta", "apiBase");
+    const saved = rec && rec.value ? String(rec.value).replace(/\/+$/, "") : "";
+    const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+    this._apiBase = saved ? saved + "/naver" : (isLocal ? "api/naver" : "");
+    return this._apiBase;
+  },
+  async setApiBase(url) {
+    const clean = String(url || "").trim().replace(/\/+$/, "");
+    await DB.put("meta", { key: "apiBase", value: clean });
+    this._apiBase = null;
+    return clean;
+  },
+  async api(path) {
+    const base = await this.apiBase();
+    if (!base) throw new Error("수집 서버 주소가 설정되지 않았습니다.");
+    return `${base}/${path}`;
+  },
 
   stripTags(s) {
     return String(s || "").replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
@@ -17,8 +41,10 @@ Views.collector = {
   },
 
   async render(el) {
+    const rec = await DB.get("meta", "apiBase");
+    const currentBase = rec && rec.value ? rec.value : "";
     let status = null;
-    try { status = await fetch("api/naver/status").then(r => r.ok ? r.json() : null); } catch (e) { /* 서버 미실행 */ }
+    try { status = await fetch(await this.api("status")).then(r => r.ok ? r.json() : null); } catch (e) { /* 서버 미연결 */ }
 
     el.innerHTML = `
       <div class="view-header">
@@ -41,11 +67,29 @@ Views.collector = {
         수집을 실행하려면 담당자 PC에서 <code>start.bat</code>으로 실행한 로컬 주소를 이용하세요.</p>
       </div>` : status === null ? `
       <div class="card" style="border-color:var(--danger)">
-        <h3>서버 기능이 꺼져 있습니다</h3>
-        <p class="muted">자동 수집은 <b>start.bat</b>(또는 <code>python server.py</code>)으로 실행했을 때만 동작합니다.<br>
-        지금은 파일 직접 열기 또는 단순 정적 서버로 실행된 상태입니다. start.bat으로 다시 실행해 주세요.</p>
+        <h3>수집 서버에 연결되지 않았습니다</h3>
+        <p class="muted mb8">수집 기능은 네이버 API를 중계할 서버가 필요합니다. 방법은 두 가지입니다.</p>
+        <ol class="muted" style="margin-left:18px;font-size:12.5px">
+          <li><b>내 PC에서 실행</b> — <code>start.bat</code>으로 열면 별도 설정 없이 바로 동작합니다.</li>
+          <li><b>고정 주소에서 사용</b> — Cloudflare Worker를 배포하고 아래에 그 주소를 넣으세요.
+            (<code>worker/</code> 폴더 참고, 배포는 <code>npx wrangler deploy</code>)</li>
+        </ol>
+        <div class="form-grid mt8">
+          ${fText("nv-apibase", "수집 서버(Worker) 주소", currentBase, { placeholder: "https://seaside-brew-collect.<계정>.workers.dev", full: true })}
+        </div>
+        <button class="btn brown mt8" onclick="Views.collector.saveApiBase()">주소 저장</button>
+        ${currentBase ? `<button class="btn secondary mt8" onclick="Views.collector.saveApiBase(true)">주소 삭제</button>` : ""}
       </div>` : `
 
+      ${status.mode === "worker" ? `
+      <div class="card" style="border-color:var(--ok)">
+        <h3>수집 서버 연결됨 <span class="badge ok">Cloudflare Worker</span></h3>
+        <p class="muted">고정 주소에서도 수집이 동작합니다. API 키는 Worker에만 저장되어 브라우저로 내려오지 않습니다.<br>
+          연결 주소: <code>${esc(currentBase)}</code></p>
+        <button class="btn small secondary" onclick="Views.collector.saveApiBase(true)">연결 해제</button>
+      </div>` : ""}
+
+      ${status.mode === "worker" ? "" : `
       <div class="card" id="nv-keycard">
         <h3>1) API 키 설정 ${status.configured
           ? `<span class="badge ok">설정됨 (${status.mode === "legacy" ? "구 개발자센터" : "API HUB"})</span>`
@@ -67,7 +111,7 @@ Views.collector = {
           ${fText("nv-secret", "API Key (Client Secret)", "")}
         </div>
         <button class="btn brown mt8" onclick="Views.collector.saveKeys()">키 저장</button>
-      </div>
+      </div>`}
 
       <div class="card">
         <h3>2) 검색</h3>
@@ -112,6 +156,28 @@ Views.collector = {
     if (this._results.length && status && status.configured) this.renderResults();
   },
 
+  async saveApiBase(clear) {
+    if (clear) {
+      await this.setApiBase("");
+      toast("수집 서버 주소를 삭제했습니다.");
+      goto("collector");
+      return;
+    }
+    const url = gv("nv-apibase");
+    if (!url) { toast("Worker 주소를 입력하세요.", true); return; }
+    if (!/^https?:\/\//i.test(url)) { toast("https:// 로 시작하는 전체 주소를 입력하세요.", true); return; }
+    const saved = await this.setApiBase(url);
+    // 저장 전에 실제로 연결되는지 확인
+    try {
+      const r = await fetch(`${saved}/naver/status`).then(x => x.json());
+      if (r.configured) toast("연결 확인 — 수집 서버가 정상 동작합니다.");
+      else toast("연결은 됐지만 Worker에 네이버 API 키가 없습니다. wrangler secret put 으로 등록하세요.", true);
+    } catch (e) {
+      toast("주소는 저장했지만 연결에 실패했습니다. 주소와 배포 상태를 확인하세요.", true);
+    }
+    goto("collector");
+  },
+
   async saveKeys() {
     const clientId = gv("nv-cid"), clientSecret = gv("nv-secret");
     const mode = gv("nv-mode").startsWith("구") ? "legacy" : "hub";
@@ -141,7 +207,7 @@ Views.collector = {
     const st = document.getElementById("nv-status");
     st.textContent = "검색 중…";
     const params = new URLSearchParams({ query, display, sort });
-    const r = await fetch(`api/naver/${kind}?${params}`).then(x => x.json()).catch(e => ({ error: String(e) }));
+    const r = await fetch(await this.api(`${kind}?${params}`)).then(x => x.json()).catch(e => ({ error: String(e) }));
     if (r.error) { st.textContent = ""; toast(r.error, true); return; }
 
     this._results = (r.items || []).map(it => ({ ...it, kind, query, checked: false }));
@@ -256,7 +322,7 @@ Views.collector = {
       if (st) st.textContent = `수집 중… ${i + 1}/${targets.length} — ${p.name}`;
       const q = `${p.storeName || ""} ${p.name}`.replace(/\(.*?\)/g, "").trim();
       try {
-        const r = await fetch(`api/naver/image?query=${encodeURIComponent(q)}&display=1&sort=sim`).then(x => x.json());
+        const r = await fetch(await this.api(`image?query=${encodeURIComponent(q)}&display=1&sort=sim`)).then(x => x.json());
         const it = r.items && r.items[0];
         if (!it) { fail++; continue; }
         await DB.put("images", {
@@ -318,7 +384,7 @@ Views.collector = {
         if (statusEl) statusEl.textContent = `수집 중… ${done}/${totalQ} — "${q}" (신규 ${added}건)`;
         let r;
         try {
-          r = await fetch(`api/naver/local?query=${encodeURIComponent(q)}&display=5&sort=random`).then(x => x.json());
+          r = await fetch(await this.api(`local?query=${encodeURIComponent(q)}&display=5&sort=random`)).then(x => x.json());
         } catch (e) { err++; continue; }
         if (r.error) { err++; continue; }
         for (const it of (r.items || [])) {

@@ -1,0 +1,12 @@
+name = "seaside-brew-collect"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+# 이 Worker를 호출할 수 있는 출처 (쉼표 구분).
+# GitHub Pages 주소와 로컬 개발 주소를 넣는다.
+[vars]
+ALLOWED_ORIGINS = "https://junil1997.github.io,http://localhost:8574,http://127.0.0.1:8574"
+
+# 네이버 API 키는 여기에 적지 않는다. 아래 명령으로 시크릿에 저장한다.
+#   npx wrangler secret put NAVER_KEY_ID
+#   npx wrangler secret put NAVER_KEY
