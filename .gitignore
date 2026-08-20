@@ -1,0 +1,9 @@
+# 네이버 API 키 — 절대 커밋 금지
+naver_api_config.json
+
+# 로컬 작업 부산물
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/

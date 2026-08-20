@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEASIDE BREW · 전국 디저트 시장조사 시스템</title>
+<link rel="stylesheet" href="css/styles.css?v=20260820i">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-name">SEASIDE BREW</div>
+      <div class="brand-sub">전국 디저트 시장조사<br>시그니처 개발 분석 시스템</div>
+    </div>
+    <nav id="nav">
+      <a href="#dashboard" data-view="dashboard" class="nav-item">대시보드</a>
+      <a href="#stores" data-view="stores" class="nav-item">매장 데이터베이스</a>
+      <a href="#products" data-view="products" class="nav-item">제품 데이터베이스</a>
+      <a href="#compare" data-view="compare" class="nav-item">유사제품 비교</a>
+      <a href="#analysis" data-view="analysis" class="nav-item">포화도·빈자리 분석</a>
+      <a href="#candidates" data-view="candidates" class="nav-item">시사이드브루 후보</a>
+      <a href="#reports" data-view="reports" class="nav-item">보고서</a>
+      <a href="#taxonomy" data-view="taxonomy" class="nav-item">분류값 관리</a>
+      <a href="#collector" data-view="collector" class="nav-item">자동 수집 (네이버 API)</a>
+      <a href="#data" data-view="data" class="nav-item">데이터 가져오기·내보내기</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="dataStatus" class="data-status"></div>
+      <div class="foot-note">로컬 저장(IndexedDB)<br>브라우저 데이터 삭제 시 소실 주의<br>정기적으로 JSON 백업 권장</div>
+    </div>
+  </aside>
+  <main id="main">
+    <div id="view" class="view-container"></div>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="js/taxonomy-defaults.js?v=20260820i"></script>
+<script src="js/db.js?v=20260820i"></script>
+<script src="js/utils.js?v=20260820i"></script>
+<script src="js/similarity.js?v=20260820i"></script>
+<script src="js/sample-data.js?v=20260820i"></script>
+<script src="js/views/dashboard.js?v=20260820i"></script>
+<script src="js/views/stores.js?v=20260820i"></script>
+<script src="js/views/products.js?v=20260820i"></script>
+<script src="js/views/compare.js?v=20260820i"></script>
+<script src="js/views/analysis.js?v=20260820i"></script>
+<script src="js/views/candidates.js?v=20260820i"></script>
+<script src="js/views/reports.js?v=20260820i"></script>
+<script src="js/views/taxonomy.js?v=20260820i"></script>
+<script src="js/views/data-io.js?v=20260820i"></script>
+<script src="js/views/collector.js?v=20260820i"></script>
+<script src="js/app.js?v=20260820i"></script>
+</body>
+</html>
